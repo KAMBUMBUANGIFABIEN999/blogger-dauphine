@@ -1,4 +1,5 @@
 package fr.dauphine.miage.blog.service;
+import fr.dauphine.miage.blog.dto.UpdatePostRequest;
 import fr.dauphine.miage.blog.dto.CreatePostRequest;
 import fr.dauphine.miage.blog.model.Post;
 import fr.dauphine.miage.blog.repository.*;
@@ -57,6 +58,20 @@ public class PostService {
                 request.content(), category
         );
         return posts.save(post);
+    }
+    @Transactional
+    public Post update(Integer id, UpdatePostRequest request) {
+        Post post = findOne(id);
+        var category = categories.findById(request.categoryId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "Catégorie inexistante"));
+        post.update(request.title(), request.content(), category);
+        return posts.save(post);
+    }
+    @Transactional
+    public void delete(Integer id) {
+        Post post = findOne(id);
+        posts.delete(post);
     }
 }
 
