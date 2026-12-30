@@ -1,0 +1,21 @@
+<main>
+<h1>Blog MIAGE Dauphine</h1>
+<p>Les articles de notre application Web.</p>
+@if (loading()) {
+<p role="status">Chargement des articles...</p>
+} @else if (error()) {
+<p role="alert">{{ error() }}</p>
+} @else {
+  <section aria-label="Liste des articles">
+@for (post of posts(); track post.id) {
+<article>
+<h2>{{ post.title }}</h2>
+<p class="category">Catégorie : {{ post.category.name }}</p>
+<p>{{ post.content }}</p>
+</article>
+} @empty {
+<p>Aucun article disponible.</p>
+}
+</section>
+}
+</main>

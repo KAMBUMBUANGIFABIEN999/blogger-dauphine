@@ -1,0 +1,13 @@
+:host {
+display: block;
+min-height: 100vh;
+color: #12304a;
+background: #f4f7fb;
+font-family: Arial, sans-serif;
+}
+main { max-width: 900px; margin: auto; padding: 2rem 1rem; }
+h1 { margin-bottom: .3rem; }
+article { padding: 1rem 0; border-bottom: 1px solid #cbd5e1; }
+h2 { margin-bottom: .4rem; }
+.category { color: #1e73be; font-weight: 600; }
+[role="alert"] { color: #b91c1c; }
