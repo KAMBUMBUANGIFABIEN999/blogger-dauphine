@@ -6,8 +6,20 @@ background: #f4f7fb;
 font-family: Arial, sans-serif;
 }
 main { max-width: 900px; margin: auto; padding: 2rem 1rem; }
-h1 { margin-bottom: .3rem; }
+section { margin-top: 1.5rem; }
+fieldset { border: 1px solid #cbd5e1; padding: 1rem; min-width: 0; }
+label { display: block; margin-top: .8rem; font-weight: 600; }
+input, textarea, select {
+box-sizing: border-box; width: 100%; padding: .6rem;
+font: inherit; border: 1px solid #64748b; border-radius: 3px;
+}
+button { font: inherit; padding: .5rem .8rem; margin: .2rem .4rem .2rem 0; }
+button:not(:disabled) { cursor: pointer; }
+button:disabled { opacity: .6; }
 article { padding: 1rem 0; border-bottom: 1px solid #cbd5e1; }
-h2 { margin-bottom: .4rem; }
 .category { color: #1e73be; font-weight: 600; }
-[role="alert"] { color: #b91c1c; }
+.field-error, [role="alert"] { color: #b91c1c; }
+.field-error { min-height: 1em; margin: .2rem 0; }
+[role="status"] { font-weight: 600; }
+.confirmation { border: 2px solid #1e73be; padding: 1rem; }
+.actions { margin-top: 1rem; }

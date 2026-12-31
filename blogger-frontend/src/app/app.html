@@ -1,17 +1,82 @@
 <main>
 <h1>Blog MIAGE Dauphine</h1>
-<p>Les articles de notre application Web.</p>
+<p>Créer, modifier et supprimer les articles.</p>
+<button type="button" (click)="reload()"
+[disabled]="loading() || saving()">Recharger les données</button>
 @if (loading()) {
-<p role="status">Chargement des articles...</p>
-} @else if (error()) {
-<p role="alert">{{ error() }}</p>
-} @else {
-  <section aria-label="Liste des articles">
+<p role="status">Chargement des données...</p>
+}
+@if (readError()) {
+<p role="alert">{{ readError() }}</p>
+}
+@if (actionError()) {
+<p role="alert">{{ actionError() }}</p>
+}
+@if (success()) {
+<p role="status">{{ success() }}</p>
+}
+<section aria-labelledby="form-title">
+<h2 id="form-title">{{ editingId() === null
+? 'Créer un article' : 'Modifier un article' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()" novalidate
+(input)="clearServerErrors()" (change)="clearServerErrors()">
+<fieldset [disabled]="saving() || loading() || !!readError()">
+<legend>Informations de l’article</legend>
+<label for="post-id">Identifiant</label>
+<input id="post-id" type="number" min="1" step="1"
+formControlName="id" aria-describedby="id-error">
+<p id="id-error" class="field-error">{{ fieldError('id') }}</p>
+<label for="post-title">Titre</label>
+<input id="post-title" type="text" formControlName="title"
+aria-describedby="title-error">
+<p id="title-error" class="field-error">{{ fieldError('title') }}</p>
+<label for="post-content">Contenu</label>
+<textarea id="post-content" rows="4" formControlName="content"
+aria-describedby="content-error"></textarea>
+<p id="content-error" class="field-error">{{ fieldError('content') }}</p>
+<label for="post-category">Catégorie</label>
+<select id="post-category" formControlName="categoryId"
+aria-describedby="category-error">
+<option [ngValue]="null">Choisir une catégorie</option>
+@for (category of categories(); track category.id) {
+<option [ngValue]="category.id">{{ category.name }}</option>
+}
+</select>
+<p id="category-error" class="field-error">{{ fieldError('categoryId') }}</p>
+<div class="actions">
+<button type="submit">{{ saving() ? 'Envoi en cours...'
+: editingId() === null ? 'Créer' : 'Enregistrer' }}</button>
+<button type="button" (click)="newPost()">Annuler / nouveau</button>
+</div>
+</fieldset>
+</form>
+@if (!loading() && !readError() && categories().length === 0) {
+<p>Aucune catégorie disponible. Vérifier les données du CM1.</p>
+}
+</section>
+@if (deleteTarget(); as target) {
+<section class="confirmation" aria-labelledby="delete-title">
+<h2 id="delete-title">Confirmer la suppression</h2>
+<p>Supprimer l’article {{ target.id }} : {{ target.title }} ?</p>
+<button type="button" (click)="confirmDelete()"
+[disabled]="saving() || loading() || !!readError()">Confirmer</button>
+<button type="button" (click)="cancelDelete()"
+[disabled]="saving()">Conserver</button>
+</section>
+}
+@if (!loading() && !readError()) {
+<section aria-label="Liste des articles">
+<h2>Articles</h2>
 @for (post of posts(); track post.id) {
 <article>
-<h2>{{ post.title }}</h2>
+<h3>{{ post.id }} — {{ post.title }}</h3>
 <p class="category">Catégorie : {{ post.category.name }}</p>
 <p>{{ post.content }}</p>
+<p>Création : {{ post.createdDate }}</p>
+<button type="button" (click)="edit(post)"
+[disabled]="saving()">Modifier</button>
+<button type="button" (click)="askDelete(post)"
+[disabled]="saving()">Supprimer</button>
 </article>
 } @empty {
 <p>Aucun article disponible.</p>
